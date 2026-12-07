@@ -37,6 +37,12 @@ const char* seasonName(Season season) {
 void loadCatalog(StargazingPlanner& planner) {
     // Use a small built-in catalog. Each target carries its own season.
     planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Gemini Cluster (M35)", 6.148, 24.336, Season::Winter, "Open cluster",
+        "Sweep near Castor's foot in Gemini with binoculars."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Messier 37 (M37)", 5.873, 32.550, Season::Winter, "Open cluster",
+        "Use low power to see this rich cluster in Auriga."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
         "Pleiades (M45)", 3.783, 24.117, Season::Winter, "Open cluster",
         "Look for a compact group in Taurus. Binoculars show more stars."));
     planner.addTarget(std::make_unique<StarTarget>(
@@ -45,6 +51,12 @@ void loadCatalog(StargazingPlanner& planner) {
     planner.addTarget(std::make_unique<DeepSkyTarget>(
         "Orion Nebula (M42)", 5.588, -5.391, Season::Winter, "Nebula",
         "Binoculars or a small telescope. Look in Orion's Sword."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Bode's Galaxy (M81)", 9.926, 69.065, Season::Spring, "Galaxy",
+        "Use a small telescope under dark skies. Look for a bright oval core."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Whirlpool Galaxy (M51)", 13.498, 47.195, Season::Spring, "Galaxy",
+        "Try a telescope under dark skies near the end of the Big Dipper's handle."));
     planner.addTarget(std::make_unique<DeepSkyTarget>(
         "Messier 3 (M3)", 13.703, 28.377, Season::Spring, "Globular cluster",
         "Use a small telescope to see the bright core."));
@@ -58,11 +70,23 @@ void loadCatalog(StargazingPlanner& planner) {
         "Vega", 18.616, 38.784, Season::Summer, "Lyra",
         "Look for the brightest star in the Summer Triangle."));
     planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Dumbbell Nebula (M27)", 19.993, 22.721, Season::Summer, "Planetary nebula",
+        "Use a small telescope to look for two bright lobes in Vulpecula."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Wild Duck Cluster (M11)", 18.851, -6.270, Season::Summer, "Open cluster",
+        "Use a small telescope to resolve the dense group of stars in Scutum."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
         "Hercules Cluster (M13)", 16.695, 36.460, Season::Summer, "Globular cluster",
         "Look along the western side of the Keystone in Hercules with binoculars."));
     planner.addTarget(std::make_unique<DeepSkyTarget>(
         "Ring Nebula (M57)", 18.883, 33.033, Season::Summer, "Planetary nebula",
         "Use a telescope. The nebula sits between Beta and Gamma Lyrae."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Messier 2 (M2)", 21.557, -0.823, Season::Fall, "Globular cluster",
+        "Use low power to find a round glow in Aquarius."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Triangulum Galaxy (M33)", 1.564, 30.660, Season::Fall, "Galaxy",
+        "Use binoculars or low power from a dark site. Look for a broad, faint glow."));
     planner.addTarget(std::make_unique<DeepSkyTarget>(
         "Pegasus Globular Cluster (M15)", 21.499, 12.167, Season::Fall, "Globular cluster",
         "Use a small telescope and look northwest of Enif in Pegasus."));
