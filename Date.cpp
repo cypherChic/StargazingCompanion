@@ -1,7 +1,11 @@
+/*
+ * Stargazing Companion | Nerissa Valdez | Final Capstone
+ * Implements the calendar rules for an observing date.
+ */
 #include "Date.h"
 #include <iostream>
 
-Date:: Date(){ 
+Date::Date() {
 	month = 1;
 	day = 1;
 	year = 2026;

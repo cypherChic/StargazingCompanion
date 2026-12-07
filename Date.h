@@ -1,17 +1,23 @@
-#pragma once //prevents header file from being included multiple times in a single compilation unit
+/*
+ * Stargazing Companion | Nerissa Valdez | Final Capstone
+ * Date represents and validates an observing date.
+ */
+#pragma once
 
-class Date {  //creates our custom data type 
-private:      //contains info thats protected
-	int month;   //stores date entered by user
-	int day;
-	int year;
-public:         //contains info that can be accessed by other classes
-	Date();     //default constructor
-	Date(int m, int d, int y); //overloaded constructor
-	void setDate(int m, int d, int y); //sets date to user input
-	int getMonth() const; //returns month
-	int getDay() const;   //returns day
-	int getYear() const;  //returns year
-	bool isValid() const; //checks that the date exists on the calendar
-	void displayDate() const; //displays date in mm/dd/yyyy format
+// Abstract data type: the three calendar fields are private.
+class Date {
+public:
+    Date();
+    Date(int month, int day, int year);
+    void setDate(int month, int day, int year);
+    int getMonth() const;
+    int getDay() const;
+    int getYear() const;
+    bool isValid() const;
+    void displayDate() const;
+
+private:
+    int month;
+    int day;
+    int year;
 };

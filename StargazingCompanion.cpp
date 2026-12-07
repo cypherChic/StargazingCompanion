@@ -1,129 +1,117 @@
-// StargazingCompanion.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
-#include <iostream>
-#include "Date.h"
-#include "Target.h"
+/*
+ * Stargazing Companion | Nerissa Valdez | Final Capstone
+ * Recommends seasonal observing targets for beginners at mid-northern latitudes.
+ */
+#include "DeepSkyTarget.h"
+#include "StarTarget.h"
 #include "StargazingPlanner.h"
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
 
+namespace {
+bool readDateField(const char* prompt, int& value) {
+    std::cout << prompt;
+    std::string input;
+    if (!std::getline(std::cin, input)) {
+        return false;
+    }
 
-
-int main()
-{
-    std::cout << "Welcome to your Stargazing Companion!" << std::endl; 
-
-	char again = 'y';
-
-	do {
-		
-
-
-	StargazingPlanner planner;
-
-	int month, day, year;
-
-	std::cout << "Enter the month (1-12): ";
-	std::cin >> month;
-
-	std::cout << "Enter the day (1-31): ";
-	std::cin >> day;
-
-	std::cout << "Enter the year: ";
-	std::cin >> year;
-
-	Date observationDate(month, day, year);
-	if (!observationDate.isValid()) {
-		std::cout << "Invalid date. Please try again" << std::endl;
-		continue;
-
-	}
-
-	planner.setDate(observationDate);
-
-	std::cout << "Your selected observing date is: ";
-	planner.getDate().displayDate();
-
-	std::string season;
-	if (month == 12 || month == 1 || month == 2) {
-		season = "Winter";
-	}
-	else if (month >= 3 && month <= 5) {
-		season = "Spring";
-	}
-	else if (month >= 6 && month <= 8) {
-		season = "Summer";
-	}
-	else if (month >= 9 && month <= 11) {
-		season = "Fall";
-	}
-	else {
-		season = "Invalid month";
-	}
-
-	std::cout << "The current season is: " << season << std::endl;
-
-	Target orion("Orion Nebula (M42)", 5.588, -5.391);
-
-
-	planner.addTarget(orion);
-
-	Target beehive("Beehive Cluster (M44)", 8.867, 19.667);
-	planner.addTarget(beehive);
-
-	Target ringNebula("Ring Nebula (M57)", 18.883, 33.033);	
-	planner.addTarget(ringNebula);
-
-	Target andromeda("Andromeda Galaxy (M31)", 0.712, 41.269);
-	planner.addTarget(andromeda);
-
-
-
-	std::cout << "Astronomical targets:" << std::endl;
-
-	if (season == "Winter") {
-		std::cout << "Winter targets:" << std::endl;
-		for (const Target& target : planner.getTargets()) {
-			if (target.getName() == "Orion Nebula (M42)") {
-				std::cout << target.getName() << std::endl;
-			}
-		}
-	}
-	else if (season == "Spring") {
-		std::cout << "Spring targets:" << std::endl;
-		for (const Target& target : planner.getTargets()) {
-			if (target.getName() == "Beehive Cluster (M44)") {
-				std::cout << target.getName() << std::endl;
-			}
-		}
-	}
-	else if (season == "Summer") {
-		std::cout << "Summer targets:" << std::endl;
-		for (const Target& target : planner.getTargets()) {
-			if (target.getName() == "Ring Nebula (M57)") {
-				std::cout << target.getName() << std::endl;
-			}
-		}
-	}
-	else if (season == "Fall") {
-		std::cout << "Fall targets:" << std::endl;
-		for (const Target& target : planner.getTargets()) {
-			if (target.getName() == "Andromeda Galaxy (M31)") {
-				std::cout << target.getName() << std::endl;
-			}
-		}
-	}
-	else {
-
-	//for (const Target& target : planner.getTargets()) {
-		//std::cout << target.getName() << std::endl;
-	}
-
-
-
-	std::cout << "Would you like to enter another date? (y/n): ";
-	std::cin >> again;
-} while (again == 'y' || again == 'Y');	
-
-    return 0;
+    // Read one whole number and reject extra characters such as "12abc".
+    std::istringstream field(input);
+    char extra;
+    return (field >> value) && !(field >> extra);
 }
 
+const char* seasonName(Season season) {
+    switch (season) {
+        case Season::Winter: return "Winter";
+        case Season::Spring: return "Spring";
+        case Season::Summer: return "Summer";
+        case Season::Fall: return "Fall";
+    }
+    return "";
+}
+
+void loadCatalog(StargazingPlanner& planner) {
+    // Use a small built-in catalog. Each target carries its own season.
+    planner.addTarget(std::make_unique<StarTarget>(
+        "Sirius", 6.752, -16.716, Season::Winter, "Canis Major",
+        "Follow Orion's Belt toward the bright star to its southeast."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Orion Nebula (M42)", 5.588, -5.391, Season::Winter, "Nebula",
+        "Binoculars or a small telescope. Look in Orion's Sword."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Beehive Cluster (M44)", 8.867, 19.667, Season::Spring, "Open cluster",
+        "Binoculars give you a wide view of the cluster."));
+    planner.addTarget(std::make_unique<StarTarget>(
+        "Arcturus", 14.261, 19.182, Season::Spring, "Bootes",
+        "Follow the curve of the Big Dipper's handle."));
+    planner.addTarget(std::make_unique<StarTarget>(
+        "Vega", 18.616, 38.784, Season::Summer, "Lyra",
+        "Look for the brightest star in the Summer Triangle."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Ring Nebula (M57)", 18.883, 33.033, Season::Summer, "Planetary nebula",
+        "Use a telescope. The nebula sits between Beta and Gamma Lyrae."));
+    planner.addTarget(std::make_unique<StarTarget>(
+        "Fomalhaut", 22.961, -29.622, Season::Fall, "Piscis Austrinus",
+        "Look for a bright, isolated star low in the south."));
+    planner.addTarget(std::make_unique<DeepSkyTarget>(
+        "Andromeda Galaxy (M31)", 0.712, 41.269, Season::Fall, "Galaxy",
+        "Start with binoculars and look for a faint oval glow."));
+}
+}
+
+int main() {
+    StargazingPlanner planner;
+    loadCatalog(planner);
+    std::cout << "Welcome to your Stargazing Companion!\n"
+              << "Seasonal suggestions for mid-northern latitudes.\n";
+
+    while (true) {
+        int month;
+        int day;
+        int year;
+        if (!readDateField("Enter the month (1-12): ", month)
+            || !readDateField("Enter the day (1-31): ", day)
+            || !readDateField("Enter the year: ", year)) {
+            if (!std::cin) {
+                break;
+            }
+            std::cout << "Please enter a whole number. Try the date again.\n";
+            continue;
+        }
+
+        const Date observationDate(month, day, year);
+        if (!observationDate.isValid()) {
+            std::cout << "Invalid date. Please try again.\n";
+            continue;
+        }
+
+        planner.setDate(observationDate);
+        std::cout << "\nYour selected observing date is: ";
+        planner.getDate().displayDate();
+        std::cout << seasonName(planner.getSeason()) << " targets (A-Z):\n";
+        for (const Target* target : planner.getSeasonTargets()) {
+            std::cout << *target;
+        }
+
+        std::string answer;
+        while (true) {
+            std::cout << "\nWould you like to enter another date? (y/n): ";
+            if (!std::getline(std::cin, answer) || answer == "y" || answer == "Y"
+                || answer == "n" || answer == "N") {
+                break;
+            }
+            std::cout << "Please enter y or n.\n";
+        }
+        if (!std::cin || answer == "n" || answer == "N") {
+            break;
+        }
+        std::cout << '\n';
+    }
+
+    std::cout << "\nClear skies!\n";
+    return 0;
+}

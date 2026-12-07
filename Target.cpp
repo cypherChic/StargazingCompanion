@@ -1,32 +1,29 @@
+/*
+ * Stargazing Companion | Nerissa Valdez | Final Capstone
+ * Implements common target information and the three overloaded operators.
+ */
 #include "Target.h"
+#include <ostream>
+#include <utility>
 
-Target::Target() {
-	name = "";
-	rightAscension = 0.0;
-	declination = 0.0;
-}
-Target::Target(const std::string& n, double ra, double dec) {
-	name = n;
-	rightAscension = ra;
-	declination = dec;
-}
+Target::Target(std::string name, double rightAscension, double declination, Season season)
+    : name(std::move(name)), rightAscension(rightAscension), declination(declination), season(season) {}
 
-	void Target::setName(const std::string & n) {
-		name = n; }
+Target::~Target() = default;
 
-	void Target::setCoordinates(double ra, double dec) {
-		rightAscension = ra;
-		declination = dec;
-	}
+const std::string& Target::getName() const { return name; }
+double Target::getRightAscension() const { return rightAscension; }
+double Target::getDeclination() const { return declination; }
+Season Target::getSeason() const { return season; }
 
-std::string Target::getName() const {
-	return name;
-}
+// Operator overloading: compare names for sorting and identifying duplicates.
+bool Target::operator<(const Target& other) const { return name < other.name; }
+bool Target::operator==(const Target& other) const { return name == other.name; }
 
-double Target::getRightAscension() const {
-	return rightAscension;
-}
-
-double Target::getDeclination() const {
-	return declination;
+std::ostream& operator<<(std::ostream& output, const Target& target) {
+    output << target.getName() << " | RA " << target.getRightAscension()
+           << " h, Dec " << target.getDeclination() << " deg\n";
+    // Polymorphism: the kind of target determines what advice gets printed.
+    target.writeViewingAdvice(output);
+    return output;
 }
